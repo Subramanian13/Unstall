@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "meridian-search",
+    "name": "Meridian Lantern Search",
+    "specialty": "Executive search",
+    "recruiters": ["Leona Vey", "Milo Kester", "Priya Norvale", "Celeste Darrin"],
+    "clients": ["Asterbreak Instruments", "Thistle Quay Finance", "Emberlark Foods"],
+    "jobs": ["Chief Operating Officer", "VP of Finance", "Commercial Director", "VP of People", "Chief Product Officer", "VP of Manufacturing", "Chief of Staff", "VP of Strategy"],
+    "industry": "Mid-market leadership",
+    "requirements": "Board-facing leadership and experience scaling a multi-site business.",
+    "sla": 72,
+    "escalation": "Route outstanding feedback to the search partner, who coordinates with the board sponsor.",
+    "approval": "Search partner signs off on any outbound client escalation and board sponsor approves offer terms."
+  },
+  {
+    "slug": "copperbyte-staffing",
+    "name": "Copperbyte Talent",
+    "specialty": "Technology staffing",
+    "recruiters": ["Anika Solren", "Evan Mirell", "Noor Talven", "Felix Harrowby"],
+    "clients": ["Glassfern Systems", "Circuit Vale Labs", "Juniper Relay Works"],
+    "jobs": ["Platform Engineer", "Data Engineer", "Product Designer", "Security Engineer", "Engineering Manager", "QA Automation Engineer", "Cloud FinOps Analyst", "Frontend Engineer"],
+    "industry": "Software and infrastructure",
+    "requirements": "Hands-on product delivery with a remote team and one structured technical interview.",
+    "sla": 48,
+    "escalation": "Escalate overdue feedback to the account lead and ask the hiring manager for a named delegate.",
+    "approval": "Account lead approves external escalation. Finance approves compensation above the agreed band."
+  },
+  {
+    "slug": "shiftbridge-contracts",
+    "name": "Shiftbridge Contract Partners",
+    "specialty": "Contract staffing",
+    "recruiters": ["Lina Corven", "Dario Wellspring", "Mara Pennick", "Imani Vossell"],
+    "clients": ["Brackenline Logistics", "Orchardglass Services", "Northmere Distribution"],
+    "jobs": ["Night Shift Supervisor", "Inventory Coordinator", "Dispatch Planner", "Facilities Technician", "Quality Inspector", "Receiving Lead", "Site Administrator", "Operations Coordinator"],
+    "industry": "Distribution and site operations",
+    "requirements": "On-site shift coverage and an independently verified start date.",
+    "sla": 12,
+    "escalation": "Page the duty coordinator and use the MSP queue after one missed commitment.",
+    "approval": "Duty manager approves client escalation. The client MSP confirms bill rate and shift changes."
+  }
+]

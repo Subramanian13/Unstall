@@ -1,0 +1,26 @@
+{
+  "version": "recovery-development-v1",
+  "reviewed_planner": [
+    {"key": "reviewed_feedback", "agency": "meridian-search", "job": 0, "expected": ["client_feedback_delay"]},
+    {"key": "reviewed_scheduling_restrictive", "agency": "meridian-search", "job": 2, "expected": ["interview_scheduling_delay"]},
+    {"key": "reviewed_offer_approval", "agency": "meridian-search", "job": 3, "expected": ["offer_approval_delay"]},
+    {"key": "reviewed_requirements_change", "agency": "meridian-search", "job": 4, "expected": ["requirements_conflict"]},
+    {"key": "reviewed_simultaneous_blockers", "agency": "meridian-search", "job": 6, "expected": ["client_feedback_delay", "interview_scheduling_delay"]}
+  ],
+  "end_to_end": [
+    {"key": "v4_feedback", "agency": "copperbyte-staffing", "job": 6, "expected": ["client_feedback_delay"]},
+    {"key": "v4_temporal_regression", "agency": "meridian-search", "job": 5, "expected": []},
+    {"key": "v4_healthy", "agency": "meridian-search", "job": 7, "expected": []}
+  ],
+  "scripted": [
+    "post-deadline missed recruiter commitment with verified timezone",
+    "legitimately paused pipeline",
+    "unsupported persisted finding",
+    "existing exact duplicate follow-up or active communication",
+    "expired investigation and approval evidence",
+    "materially contradictory source records",
+    "restrictive client policy and missing trusted policy",
+    "unauthorized approver and cross-tenant attempts",
+    "exact payload binding, concurrent decision, revision after approval"
+  ]
+}

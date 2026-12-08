@@ -1,0 +1,12 @@
+services:
+  seed:
+    environment:
+      UNSTALL_DEMO_SANDBOX: "1"
+  api:
+    environment:
+      UNSTALL_DEMO_SANDBOX: "1"
+      UNSTALL_CHAT_TEST_MODEL: ${UNSTALL_CHAT_TEST_MODEL:-0}
+  worker:
+    environment:
+      UNSTALL_DEMO_SANDBOX: "1"
+      UNSTALL_CHAT_TEST_MODEL: ${UNSTALL_CHAT_TEST_MODEL:-0}

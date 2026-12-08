@@ -1,0 +1,11 @@
+node_modules
+dist
+playwright-report
+test-results
+.env*
+coverage/
+**/*.log
+**/*.mp4
+**/*.webm
+**/*.mov
+**/.DS_Store

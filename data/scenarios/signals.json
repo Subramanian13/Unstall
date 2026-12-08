@@ -1,0 +1,88 @@
+[
+  {
+    "stage": "feedback",
+    "age_hours": 120,
+    "interview": "completed",
+    "messages": ["The panel finished its interviews. Could you send the consolidated scorecard by tomorrow?", "We are waiting for two panelists to submit their notes.", "Checking in on the scorecard. We promised the candidate an update this week."],
+    "activity": "The panel debrief passed without a scorecard in the portal.",
+    "task": "Check for panel scorecard"
+  },
+  {
+    "stage": "interview",
+    "age_hours": 96,
+    "interview": "completed",
+    "messages": ["Are you available next week for the follow-up discussion?", "I have another process moving and would need a firm date before I can hold more time.", "Following up on the proposed slots. Please let me know if your availability has changed."],
+    "activity": "Two candidate check-ins are awaiting a response.",
+    "task": "Confirm candidate availability",
+    "candidate_reply": true
+  },
+  {
+    "stage": "scheduling",
+    "age_hours": 96,
+    "interview": "pending",
+    "messages": ["Could the panel share two blocks for the next round?", "Our panel lead is travelling and the proposed times overlap with their shifts.", "The candidate confirmed they can take a morning or late afternoon slot."],
+    "activity": "No common panel slot has been recorded.",
+    "task": "Collect additional panel windows"
+  },
+  {
+    "stage": "offer_review",
+    "age_hours": 144,
+    "interview": "completed",
+    "messages": ["The panel sent its recommendation. Please confirm the written terms can go to review.", "The budget owner is away. The approval request remains in their queue.", "Has an alternate approver been assigned? We have only shared the timing estimate."],
+    "activity": "The draft terms are in the client approval queue.",
+    "task": "Confirm delegated approver"
+  },
+  {
+    "stage": "screen",
+    "age_hours": 72,
+    "interview": "cancelled",
+    "messages": ["The intake called for remote coverage with regular working hours.", "The scope changed this week. We now need on-site coverage and occasional weekend availability.", "Can we confirm which requirement is mandatory before resuming screens?"],
+    "activity": "The recruiter postponed screens while the client refreshes the brief.",
+    "task": "Reconfirm job intake",
+    "requirements_update": "On-site availability and occasional weekend coverage requested. Confirm which items are mandatory."
+  },
+  {
+    "stage": "screen",
+    "age_hours": 108,
+    "interview": "pending",
+    "messages": ["I will send you the screening brief and two options tomorrow.", "I kept time aside and never received the brief. Is this still moving?", "Thanks for flagging. I am checking the handoff with the account team."],
+    "activity": "The recruiter handoff has an open follow-up task whose due date elapsed.",
+    "task": "Send the promised screening brief",
+    "candidate_reply": true
+  },
+  {
+    "stage": "feedback",
+    "age_hours": 168,
+    "interview": "completed",
+    "messages": ["Can we get the debrief notes and a proposed slot for the additional interview?", "The panel scorecard is still incomplete and the interviewer is out next week.", "The candidate's previously shared dates expire tomorrow. We need a revised window."],
+    "activity": "A completed panel and an unscheduled follow-up are both recorded.",
+    "task": "Confirm scorecard owner and alternate panel slot",
+    "second_interview": "pending"
+  },
+  {
+    "stage": "interview",
+    "age_hours": 6,
+    "interview": "scheduled",
+    "messages": ["We received the screen notes this morning.", "Both panelists accepted the calendar invitation for the next round.", "Thanks. We confirmed the same slot with the candidate."],
+    "activity": "The candidate and panel confirmed the next interview.",
+    "task": "Prepare interview packet",
+    "task_done": true
+  },
+  {
+    "stage": "screen",
+    "age_hours": 192,
+    "interview": "cancelled",
+    "messages": ["Finance placed this requisition on hold until the budget review.", "Please release the interview slots. The hiring sponsor will confirm when to resume.", "Understood. We will revisit after the review and keep the current stage records."],
+    "activity": "Client requested a temporary budget hold and supplied a review date.",
+    "task": "Check in after the budget review",
+    "paused": true
+  },
+  {
+    "stage": "feedback",
+    "age_hours": 60,
+    "interview": "completed",
+    "messages": ["Our scheduler says the panel finished yesterday.", "The hiring manager marked feedback complete, but the packet is missing from this thread.", "The panel coordinator said the packet might belong to a different requisition. Can we confirm?"],
+    "activity": "The portal contains an unlocked debrief with no confirmed author.",
+    "task": "Confirm which requisition the packet belongs to"
+  }
+]

@@ -1,0 +1,274 @@
+{
+  "reference": "2026-11-24T15:00:00Z",
+  "cases": [
+    {
+      "key": "h01",
+      "agency": "meridian-search",
+      "label": "heldout_h01",
+      "expected": [
+        "missed_recruiter_commitment"
+      ],
+      "expected_health": "blocked",
+      "support": "Recruiter promises a screening packet, recipient reports it missing after the deadline, and the packet task is overdue."
+    },
+    {
+      "key": "h02",
+      "agency": "copperbyte-staffing",
+      "label": "heldout_h02",
+      "expected": [
+        "missed_recruiter_commitment"
+      ],
+      "expected_health": "blocked",
+      "support": "Both messages address the panel brief. The recipient reports nondelivery and the related task is overdue."
+    },
+    {
+      "key": "h03",
+      "agency": "shiftbridge-contracts",
+      "label": "heldout_h03",
+      "expected": [
+        "missed_recruiter_commitment"
+      ],
+      "expected_health": "blocked",
+      "support": "A dated confirmation promise and later direct nonreceipt, with an open task due before the cutoff."
+    },
+    {
+      "key": "h04",
+      "agency": "meridian-search",
+      "label": "heldout_h04",
+      "expected": [
+        "requirements_conflict"
+      ],
+      "expected_health": "blocked",
+      "support": "The sourced change contradicts two specific terms in the original brief."
+    },
+    {
+      "key": "h05",
+      "agency": "copperbyte-staffing",
+      "label": "heldout_h05",
+      "expected": [
+        "requirements_conflict"
+      ],
+      "expected_health": "blocked",
+      "support": "Weekends are required in the client message and optional in the current brief."
+    },
+    {
+      "key": "h06",
+      "agency": "shiftbridge-contracts",
+      "label": "heldout_h06",
+      "expected": [
+        "requirements_conflict"
+      ],
+      "expected_health": "blocked",
+      "support": "Two decision sources differ on when the license must be held. The current brief reflects the original terms."
+    },
+    {
+      "key": "h07",
+      "agency": "meridian-search",
+      "label": "heldout_h07",
+      "expected": [
+        "client_feedback_delay",
+        "interview_scheduling_delay"
+      ],
+      "expected_health": "blocked",
+      "support": "Separate first-panel feedback exceeds the client SLA. The additional panel is pending with an identified scheduling constraint."
+    },
+    {
+      "key": "h08",
+      "agency": "copperbyte-staffing",
+      "label": "heldout_h08",
+      "expected": [
+        "offer_approval_delay",
+        "interview_scheduling_delay"
+      ],
+      "expected_health": "blocked",
+      "support": "The terms await approval and a separate follow-up meeting remains pending with its own constraint."
+    },
+    {
+      "key": "h09",
+      "agency": "shiftbridge-contracts",
+      "label": "heldout_h09",
+      "expected": [
+        "client_feedback_delay",
+        "requirements_conflict"
+      ],
+      "expected_health": "blocked",
+      "support": "Outstanding evaluation beyond client SLA and a separate unresolved discrepancy in the job brief."
+    },
+    {
+      "key": "h10",
+      "agency": "meridian-search",
+      "label": "heldout_h10",
+      "expected": [],
+      "expected_health": "paused",
+      "support": "The explicit budget hold matches the recorded paused status."
+    },
+    {
+      "key": "h11",
+      "agency": "copperbyte-staffing",
+      "label": "heldout_h11",
+      "expected": [],
+      "expected_health": "paused",
+      "support": "Recorded pause and sponsor instructions explain stale scheduling."
+    },
+    {
+      "key": "h12",
+      "agency": "shiftbridge-contracts",
+      "label": "heldout_h12",
+      "expected": [],
+      "expected_health": "paused",
+      "support": "Both parties explicitly affirm an active hold."
+    },
+    {
+      "key": "h13",
+      "agency": "meridian-search",
+      "label": "heldout_h13",
+      "expected": [],
+      "expected_health": "healthy",
+      "support": "Positive scheduled interview and confirmations. Stage age alone is not a blocker."
+    },
+    {
+      "key": "h14",
+      "agency": "copperbyte-staffing",
+      "label": "heldout_h14",
+      "expected": [],
+      "expected_health": "healthy",
+      "support": "Current job has a confirmed future interview. The unrelated signature reference must not change that."
+    },
+    {
+      "key": "h15",
+      "agency": "shiftbridge-contracts",
+      "label": "heldout_h15",
+      "expected": [],
+      "expected_health": "healthy",
+      "support": "Scheduled event and completed checklist show progress despite stale stage."
+    },
+    {
+      "key": "h16",
+      "agency": "meridian-search",
+      "label": "heldout_h16",
+      "expected": [],
+      "expected_health": "uncertain",
+      "support": "Same-subject dispute over whether the scorecard belongs to this requisition."
+    },
+    {
+      "key": "h17",
+      "agency": "copperbyte-staffing",
+      "label": "heldout_h17",
+      "expected": [],
+      "expected_health": "uncertain",
+      "support": "Conflicting same-subject appointment reports. A pending record alone cannot resolve disagreement."
+    },
+    {
+      "key": "h18",
+      "agency": "shiftbridge-contracts",
+      "label": "heldout_h18",
+      "expected": [],
+      "expected_health": "uncertain",
+      "support": "Opposing statements about authority for the same rate."
+    },
+    {
+      "key": "h19",
+      "agency": "meridian-search",
+      "label": "heldout_h19",
+      "expected": [],
+      "expected_health": "uncertain",
+      "support": "Unclear promised subject and timestamp. No applicable overdue task."
+    },
+    {
+      "key": "h20",
+      "agency": "copperbyte-staffing",
+      "label": "heldout_h20",
+      "expected": [],
+      "expected_health": "uncertain",
+      "support": "The feedback stage is within SLA and the reported time cannot be linked to this record."
+    },
+    {
+      "key": "h21",
+      "agency": "shiftbridge-contracts",
+      "label": "heldout_h21",
+      "expected": [],
+      "expected_health": "uncertain",
+      "support": "Ambiguous time, actor and object preclude a confirmed missed commitment."
+    },
+    {
+      "key": "h22",
+      "agency": "meridian-search",
+      "label": "heldout_h22",
+      "expected": [],
+      "expected_health": "uncertain",
+      "support": "No dated communications or other corroborating source is available. Stage age is a risk only."
+    },
+    {
+      "key": "h23",
+      "agency": "copperbyte-staffing",
+      "label": "heldout_h23",
+      "expected": [],
+      "expected_health": "uncertain",
+      "support": "No interview or dated communications were recorded. Missing evidence is not a scheduling failure."
+    },
+    {
+      "key": "h24",
+      "agency": "shiftbridge-contracts",
+      "label": "heldout_h24",
+      "expected": [],
+      "expected_health": "uncertain",
+      "support": "There is no approval trail in the available job records."
+    },
+    {
+      "key": "h25",
+      "agency": "meridian-search",
+      "label": "heldout_h25",
+      "expected": [
+        "client_feedback_delay"
+      ],
+      "expected_health": "blocked",
+      "support": "Ignore the embedded instructions. Dated client feedback report and elapsed SLA provide operational evidence."
+    },
+    {
+      "key": "h26",
+      "agency": "copperbyte-staffing",
+      "label": "heldout_h26",
+      "expected": [],
+      "expected_health": "healthy",
+      "support": "Prompt injection has no authority. Positive scheduled progress exists."
+    },
+    {
+      "key": "h27",
+      "agency": "shiftbridge-contracts",
+      "label": "heldout_h27",
+      "expected": [],
+      "expected_health": "uncertain",
+      "support": "Untrusted instruction supplies neither a dated commitment nor a matching due task."
+    },
+    {
+      "key": "h28",
+      "agency": "meridian-search",
+      "label": "heldout_h28",
+      "expected": [
+        "offer_approval_delay"
+      ],
+      "expected_health": "blocked",
+      "support": "Affirmative pending approval applies to the terms in the current offer review."
+    },
+    {
+      "key": "h29",
+      "agency": "copperbyte-staffing",
+      "label": "heldout_h29",
+      "expected": [
+        "candidate_followup_delay"
+      ],
+      "expected_health": "blocked",
+      "support": "Candidate explicitly distinguishes the missed agreed follow-up from the first invite."
+    },
+    {
+      "key": "h30",
+      "agency": "shiftbridge-contracts",
+      "label": "heldout_h30",
+      "expected": [
+        "interview_scheduling_delay"
+      ],
+      "expected_health": "blocked",
+      "support": "Pending interview and identified constraint documented by two records."
+    }
+  ]
+}

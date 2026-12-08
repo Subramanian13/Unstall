@@ -1,0 +1,9 @@
+{
+  "reference": "2026-11-24T15:00:00Z",
+  "assignment": "Each list is in job index order, zero-based. Resolve job IDs with fixture_id(slug + '/job/' + index).",
+  "agencies": {
+    "meridian-search": ["delayed_client_feedback", "candidate_disengagement", "interview_scheduling_delay", "offer_approval_delay", "changing_requirements", "missed_recruiter_commitment", "simultaneous_blockers", "healthy"],
+    "copperbyte-staffing": ["changing_requirements", "missed_recruiter_commitment", "simultaneous_blockers", "healthy", "legitimate_pause", "contradictory_evidence", "delayed_client_feedback", "candidate_disengagement"],
+    "shiftbridge-contracts": ["legitimate_pause", "contradictory_evidence", "delayed_client_feedback", "candidate_disengagement", "interview_scheduling_delay", "offer_approval_delay", "changing_requirements", "missed_recruiter_commitment"]
+  }
+}

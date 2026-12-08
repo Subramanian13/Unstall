@@ -1,0 +1,60 @@
+{
+  "version": "sandbox-recovery-policy-v1",
+  "rules": {
+    "standard": {
+      "decisions": {
+        "CREATE_INTERNAL_TASK": "allowed",
+        "CREATE_INTERNAL_NOTE": "allowed",
+        "PREPARE_EMAIL_DRAFT": "allowed",
+        "SEND_CLIENT_EMAIL": "allowed",
+        "SEND_CANDIDATE_EMAIL": "allowed",
+        "SCHEDULE_VERIFICATION": "allowed",
+        "REQUEST_HUMAN_REVIEW": "allowed"
+      },
+      "plan_hours": 24,
+      "action_hours": 12,
+      "verification_hours": 36
+    },
+    "restricted": {
+      "decisions": {
+        "CREATE_INTERNAL_TASK": "approval_required",
+        "CREATE_INTERNAL_NOTE": "allowed",
+        "PREPARE_EMAIL_DRAFT": "allowed",
+        "SEND_CLIENT_EMAIL": "denied",
+        "SEND_CANDIDATE_EMAIL": "denied",
+        "SCHEDULE_VERIFICATION": "allowed",
+        "REQUEST_HUMAN_REVIEW": "allowed"
+      },
+      "plan_hours": 24,
+      "action_hours": 12,
+      "verification_hours": 36
+    }
+  },
+  "agencies": {
+    "9961bc5e-9999-5c47-aa93-7324c9e43c5c": "standard",
+    "c161f66b-904f-5cef-beb3-b0155d239899": "standard",
+    "53cb74bc-5c10-5f4b-af42-c1e4303f04a7": "standard"
+  },
+  "clients": {
+    "9961bc5e-9999-5c47-aa93-7324c9e43c5c": [
+      "b5397b91-ff83-5bd3-bdfe-3313edc7dcd1",
+      "5c2998a9-1c0b-5b8b-abb0-b924e85569ee",
+      "589d2058-d3b3-5cd6-98ed-80a601599d0d"
+    ],
+    "c161f66b-904f-5cef-beb3-b0155d239899": [
+      "eab2e429-ef6e-5388-bf5f-569e98bf236f",
+      "433782db-fae0-5310-a899-d45b33c59d54",
+      "72c0bebd-8a12-5f16-807b-1ff58108ec32"
+    ],
+    "53cb74bc-5c10-5f4b-af42-c1e4303f04a7": [
+      "6749a539-3015-5e33-a9ea-14a7cae26f29",
+      "90fd7f2a-977f-5861-90ea-d0beb46d9b2b",
+      "c9b8ffc0-d048-5f29-ab5f-4427a4741081"
+    ]
+  },
+  "client_rules": {
+    "589d2058-d3b3-5cd6-98ed-80a601599d0d": "restricted",
+    "72c0bebd-8a12-5f16-807b-1ff58108ec32": "restricted",
+    "c9b8ffc0-d048-5f29-ab5f-4427a4741081": "restricted"
+  }
+}

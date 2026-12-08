@@ -1,0 +1,164 @@
+name: unstall
+
+x-python-service: &python-service
+  image: unstall-local:slice1
+  pull_policy: never
+  environment: &python-environment
+    DATABASE_URL: postgresql+psycopg://unstall:${POSTGRES_PASSWORD:?Run python3 -m scripts.init_env}@db:5432/unstall
+    UNSTALL_CREDENTIALS: ${UNSTALL_CREDENTIALS:?Run python3 -m scripts.init_env}
+    UNSTALL_RECRUITMENT_URL: http://recruitment-mcp:8000/mcp
+    UNSTALL_COMMUNICATION_URL: http://communication-mcp:8000/mcp
+    UNSTALL_CALENDAR_URL: http://calendar-mcp:8000/mcp
+    UNSTALL_KNOWLEDGE_URL: http://knowledge-mcp:8000/mcp
+    UNSTALL_API_URL: http://api:8000
+
+x-python-health: &python-health
+  interval: 3s
+  timeout: 4s
+  retries: 20
+  start_period: 3s
+
+x-mcp-service: &mcp-service
+  <<: *python-service
+  depends_on:
+    seed:
+      condition: service_completed_successfully
+  healthcheck:
+    <<: *python-health
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: unstall
+      POSTGRES_USER: unstall
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python3 -m scripts.init_env}
+    volumes:
+      - sandbox-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unstall -d unstall"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    <<: *python-service
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "-m", "scripts.migrate"]
+
+  seed:
+    <<: *python-service
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["python", "-m", "scripts.seed", "--reference", "${UNSTALL_FIXTURE_REFERENCE:-2026-11-24T15:00:00+00:00}"]
+
+  api:
+    <<: *mcp-service
+    environment: &agent-environment
+      <<: *python-environment
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      UNSTALL_FIXTURE_REFERENCE: ${UNSTALL_FIXTURE_REFERENCE:-2026-11-24T15:00:00+00:00}
+      UNSTALL_AGENT_MODEL: ${UNSTALL_AGENT_MODEL:-gpt-5.4-mini}
+      UNSTALL_AGENT_CLOCK: ${UNSTALL_AGENT_CLOCK:-fixture}
+      UNSTALL_AGENT_MAX_TOOL_CALLS: ${UNSTALL_AGENT_MAX_TOOL_CALLS:-16}
+      UNSTALL_AGENT_MAX_ITERATIONS: ${UNSTALL_AGENT_MAX_ITERATIONS:-8}
+      UNSTALL_AGENT_MAX_RUNTIME_SECONDS: ${UNSTALL_AGENT_MAX_RUNTIME_SECONDS:-120}
+      UNSTALL_AGENT_MAX_INPUT_TOKENS: ${UNSTALL_AGENT_MAX_INPUT_TOKENS:-100000}
+      UNSTALL_AGENT_MAX_OUTPUT_TOKENS: ${UNSTALL_AGENT_MAX_OUTPUT_TOKENS:-6000}
+      UNSTALL_AGENT_MAX_COST_USD: ${UNSTALL_AGENT_MAX_COST_USD:-0.10}
+      UNSTALL_AGENT_INPUT_USD_PER_MILLION: ${UNSTALL_AGENT_INPUT_USD_PER_MILLION:-}
+      UNSTALL_AGENT_OUTPUT_USD_PER_MILLION: ${UNSTALL_AGENT_OUTPUT_USD_PER_MILLION:-}
+      UNSTALL_AGENT_LANGSMITH: ${UNSTALL_AGENT_LANGSMITH:-false}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-unstall-sandbox}
+      LANGSMITH_TRACING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+    command: ["uvicorn", "backend.app.api.main:app", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:${UNSTALL_API_PORT:-8100}:8000"]
+    healthcheck:
+      <<: *python-health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["127.0.0.1:${UNSTALL_FRONTEND_PORT:-8105}:8080"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  worker:
+    <<: *python-service
+    environment:
+      <<: *agent-environment
+      PYTHONPATH: /app
+      UNSTALL_FOLLOWUP_MODEL: ${UNSTALL_FOLLOWUP_MODEL:-0}
+      UNSTALL_MONITOR_MODEL: ${UNSTALL_MONITOR_MODEL:-0}
+      UNSTALL_MONITOR_ENABLED: ${UNSTALL_MONITOR_ENABLED:-0}
+      UNSTALL_MONITOR_AGENCIES: ${UNSTALL_MONITOR_AGENCIES:-}
+      UNSTALL_TEST_FAULTS: ${UNSTALL_TEST_FAULTS:-0}
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      recruitment-mcp:
+        condition: service_healthy
+      communication-mcp:
+        condition: service_healthy
+      calendar-mcp:
+        condition: service_healthy
+      knowledge-mcp:
+        condition: service_healthy
+    command: ["celery", "-A", "backend.app.execution.celery_app:app", "worker", "--loglevel=INFO", "--concurrency=2"]
+    stop_grace_period: 200s
+    restart: unless-stopped
+
+  beat:
+    <<: *python-service
+    depends_on:
+      worker:
+        condition: service_started
+    command: ["celery", "-A", "backend.app.execution.celery_app:app", "beat", "--loglevel=INFO", "--schedule=/tmp/unstall-beat", "--pidfile=/tmp/unstall-beat.pid"]
+    stop_grace_period: 15s
+    restart: unless-stopped
+
+  recruitment-mcp:
+    <<: *mcp-service
+    command: ["uvicorn", "backend.app.mcp_servers.recruitment:app", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:${UNSTALL_RECRUITMENT_PORT:-8101}:8000"]
+
+  communication-mcp:
+    <<: *mcp-service
+    command: ["uvicorn", "backend.app.mcp_servers.communication:app", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:${UNSTALL_COMMUNICATION_PORT:-8102}:8000"]
+
+  calendar-mcp:
+    <<: *mcp-service
+    command: ["uvicorn", "backend.app.mcp_servers.calendar:app", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:${UNSTALL_CALENDAR_PORT:-8103}:8000"]
+
+  knowledge-mcp:
+    <<: *mcp-service
+    command: ["uvicorn", "backend.app.mcp_servers.knowledge:app", "--host", "0.0.0.0"]
+    ports: ["127.0.0.1:${UNSTALL_KNOWLEDGE_PORT:-8104}:8000"]
+
+volumes:
+  sandbox-db:

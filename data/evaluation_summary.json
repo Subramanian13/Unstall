@@ -1,0 +1,138 @@
+{
+  "dataset": "synthetic",
+  "investigation_runs": [
+    {
+      "label": "V1 development",
+      "artifact": "slice_2_live_development.json",
+      "jobs": 24,
+      "category": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "evidence_supported": 4,
+      "evidence_predictions": 5,
+      "healthy_false_positives": {
+        "count": 0,
+        "total": 2
+      },
+      "abstention": {
+        "correct": 2,
+        "total": 2
+      },
+      "additional_tool_calls": 68,
+      "input_tokens": 698325,
+      "output_tokens": 32018,
+      "estimated_cost_usd": 0.66782475,
+      "p50_ms": 10540,
+      "p95_ms": 14750
+    },
+    {
+      "label": "V2 development",
+      "artifact": "v2_development.json",
+      "jobs": 24,
+      "category": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 12,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714285714285714
+      },
+      "evidence_supported": 7,
+      "evidence_predictions": 8,
+      "healthy_false_positives": {
+        "count": 0,
+        "total": 2
+      },
+      "abstention": {
+        "correct": 2,
+        "total": 2
+      },
+      "additional_tool_calls": 57,
+      "input_tokens": 592638,
+      "output_tokens": 40466,
+      "estimated_cost_usd": 0.6265755,
+      "p50_ms": 11392,
+      "p95_ms": 19438
+    },
+    {
+      "label": "V3 development",
+      "artifact": "v3_development.json",
+      "jobs": 24,
+      "category": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.85,
+        "f1": 0.918918918918919
+      },
+      "evidence_supported": 14,
+      "evidence_predictions": 17,
+      "healthy_false_positives": {
+        "count": 0,
+        "total": 2
+      },
+      "abstention": {
+        "correct": 2,
+        "total": 2
+      },
+      "additional_tool_calls": 93,
+      "input_tokens": 732704,
+      "output_tokens": 28735,
+      "estimated_cost_usd": 0.6788355,
+      "p50_ms": 8143,
+      "p95_ms": 19610
+    },
+    {
+      "label": "V3 held-out",
+      "artifact": "v3_heldout.json",
+      "jobs": 30,
+      "category": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.6875,
+        "f1": 0.8148148148148148
+      },
+      "evidence_supported": 7,
+      "evidence_predictions": 11,
+      "healthy_false_positives": {
+        "count": 0,
+        "total": 4
+      },
+      "abstention": {
+        "correct": 10,
+        "total": 10
+      },
+      "additional_tool_calls": 80,
+      "input_tokens": 380479,
+      "output_tokens": 21549,
+      "estimated_cost_usd": 0.38232975,
+      "p50_ms": 5762,
+      "p95_ms": 14726
+    }
+  ],
+  "slice4_live_execution_usage": {
+    "input_tokens": 166986,
+    "output_tokens": 7898,
+    "estimated_cost_usd": 0.1607805
+  },
+  "slice5_validation": {
+    "scripted_scenarios": 6,
+    "scripted_verified_findings": 4,
+    "scripted_unresolved_executions": 1,
+    "scripted_blocked_executions": 1,
+    "worker_crash_recovered": true,
+    "broker_restart_recovered": true,
+    "live_reported_usage": {
+      "input_tokens": 194496,
+      "output_tokens": 7033,
+      "estimated_cost_usd": 0.1775205
+    },
+    "live_usage_incomplete_attempts": 1,
+    "automated_tests_passed": 102
+  }
+}

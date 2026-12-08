@@ -1,0 +1,32 @@
+[project]
+name = "unstall"
+version = "0.1.0"
+description = "Synthetic recruitment operations sandbox"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.17,<2",
+    "celery[redis]>=5.5,<6",
+    "fastapi>=0.120,<1",
+    "httpx>=0.28,<1",
+    "langchain>=1.2,<2",
+    "langchain-mcp-adapters==0.2.2",
+    "langchain-openai>=1.1,<2",
+    "langgraph>=1.0,<2",
+    "langgraph-checkpoint-postgres>=3.0,<4",
+    "langsmith>=0.16,<1",
+    "mcp==1.30.0",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic>=2.11,<3",
+    "sqlalchemy>=2.0,<2.1",
+    "uvicorn>=0.35,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: requires seeded PostgreSQL and the running Compose services"]
